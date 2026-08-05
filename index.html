@@ -70,8 +70,9 @@ body{
 }
 .search-hint{text-align:center; color:var(--sub); font-size:16px; margin-top:18px; font-weight:500;}
 
-.results{margin-top:40px; display:grid; grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); gap:20px;}
+.results{margin-top:40px; display:flex; flex-wrap:wrap; justify-content:center; gap:20px;}
 .rescard{
+  width:480px; max-width:100%;
   background:#fff; border-radius:var(--radius); padding:26px 28px;
   box-shadow:0 1px 3px rgba(0,0,0,.05), 0 6px 22px rgba(0,0,0,.04);
   display:flex; align-items:center; justify-content:space-between; gap:20px;
@@ -149,7 +150,7 @@ body{
 @media (max-width:740px){
   .seg{position:static; transform:none;}
   .brand .ev{display:none;}
-  .results{grid-template-columns:1fr;}
+  .rescard{width:100%;}
   .statgrid{grid-template-columns:1fr;}
 }
 </style>
