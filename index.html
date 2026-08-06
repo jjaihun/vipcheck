@@ -42,7 +42,7 @@ body{
 }
 .seg button{
   border:0; background:transparent; font:inherit; font-size:16px; font-weight:600;
-  color:var(--sub); padding:9px 34px; border-radius:9px; cursor:pointer; transition:all .18s;
+  color:var(--sub); padding:9px 26px; border-radius:9px; cursor:pointer; transition:all .18s;
 }
 .seg button.on{background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12);}
 .livecount{font-size:16px; color:var(--sub); font-weight:500;}
@@ -147,7 +147,34 @@ body{
 .empty-list{padding:60px 0; text-align:center; color:var(--sub); font-size:17px;}
 .footnote{margin-top:26px; text-align:center; color:#c7c7cc; font-size:13px;}
 .footnote button{border:0; background:none; color:#c7c7cc; font:inherit; text-decoration:underline; cursor:pointer;}
+/* ---------- Influencer ---------- */
+.inf-wrap{max-width:1060px; margin:0 auto; padding:40px 40px 60px;}
+.inf-title{font-size:22px; font-weight:700; letter-spacing:-.02em;}
+.inf-sub{font-size:15px; color:var(--sub); margin-top:6px; font-weight:500;}
+.daygrid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:26px; align-items:start;}
+.daycol{
+  background:#fff; border-radius:var(--radius); overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.05), 0 6px 22px rgba(0,0,0,.04);
+}
+.dayhead{
+  padding:18px 24px; background:#1d1d1f; color:#fff;
+  font-size:17px; font-weight:700; display:flex; justify-content:space-between; align-items:center;
+}
+.dayhead span{font-size:14px; font-weight:600; color:#a1a1a6;}
+.inf-item{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:17px 24px; border-bottom:1px solid var(--line);
+}
+.inf-item:last-child{border-bottom:0;}
+.inf-item .inm{font-size:18px; font-weight:600;}
+.inf-item .itm{
+  font-size:15px; font-weight:600; color:#48484a; background:#f2f2f7;
+  padding:7px 13px; border-radius:10px; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.inf-item .itm.tbd{color:#a1a1a6;}
 @media (max-width:740px){
+  .daygrid{grid-template-columns:1fr;}
+
   .seg{position:static; transform:none;}
   .brand .ev{display:none;}
   .rescard{width:100%;}
@@ -162,6 +189,7 @@ body{
   <div class="seg">
     <button id="tabCheck" class="on">체크인</button>
     <button id="tabStats">통계</button>
+    <button id="tabInf">인플루언서</button>
   </div>
   <div class="livecount">방문<b id="liveN">0</b></div>
 </div>
@@ -196,6 +224,36 @@ body{
   </div>
 </div>
 
+<!-- INFLUENCER -->
+<div class="view" id="viewInf">
+  <div class="inf-wrap">
+    <div class="inf-title">인플루언서 방문 예정</div>
+    <div class="inf-sub">참고용 일정입니다 · 총 11명</div>
+    <div class="daygrid">
+      <div class="daycol">
+        <div class="dayhead">금요일<span>8명</span></div>
+        <div class="inf-item"><div class="inm">이유경님</div><div class="itm">오전</div></div>
+        <div class="inf-item"><div class="inm">전고운님</div><div class="itm">12:00</div></div>
+        <div class="inf-item"><div class="inm">박유리님</div><div class="itm">12:00 – 12:30</div></div>
+        <div class="inf-item"><div class="inm">서방글님</div><div class="itm">12:00 – 12:30</div></div>
+        <div class="inf-item"><div class="inm">조하얀님</div><div class="itm">12:00 – 12:30</div></div>
+        <div class="inf-item"><div class="inm">손지연님</div><div class="itm">14:00 – 15:00</div></div>
+        <div class="inf-item"><div class="inm">김정선님</div><div class="itm">4:00</div></div>
+        <div class="inf-item"><div class="inm">최은미님</div><div class="itm">6:00</div></div>
+      </div>
+      <div class="daycol">
+        <div class="dayhead">토요일<span>2명</span></div>
+        <div class="inf-item"><div class="inm">지유경님</div><div class="itm tbd">시간 미정</div></div>
+        <div class="inf-item"><div class="inm">정소영님</div><div class="itm tbd">시간 미정</div></div>
+      </div>
+      <div class="daycol">
+        <div class="dayhead">화요일<span>1명</span></div>
+        <div class="inf-item"><div class="inm">김지민님</div><div class="itm">4:00 – 6:00 사이</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -222,13 +280,16 @@ $('totalN').textContent = DATA.length.toLocaleString();
 function showTab(t){
   $('tabCheck').classList.toggle('on', t==='c');
   $('tabStats').classList.toggle('on', t==='s');
+  $('tabInf').classList.toggle('on', t==='i');
   $('viewCheck').classList.toggle('on', t==='c');
   $('viewStats').classList.toggle('on', t==='s');
+  $('viewInf').classList.toggle('on', t==='i');
   if(t==='s') renderStats();
   if(t==='c') setTimeout(()=>$('q').focus(), 50);
 }
 $('tabCheck').onclick = ()=>showTab('c');
 $('tabStats').onclick = ()=>showTab('s');
+$('tabInf').onclick = ()=>showTab('i');
 
 /* ---- search ---- */
 const q = $('q');
